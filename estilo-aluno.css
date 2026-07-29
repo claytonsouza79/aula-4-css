@@ -1,0 +1,465 @@
+/* =========================================================================
+   CSS LAYOUTS: FLEXBOX E GRID — Projeto PeopleHub
+   VERSÃO DO ALUNO — falta completar os trechos marcados com ✍️ PASSO N
+   Vamos escrever essas partes juntos, em aula, testando no navegador.
+   ========================================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding e border entram DENTRO da largura */
+}
+
+:root {
+  --cor-fundo:        #0f1720;
+  --cor-superficie:   #18222e;
+  --cor-superficie-2: #1f2b39;
+  --cor-borda:        #2b3a4b;
+  --cor-texto:        #eef3f8;
+  --cor-texto-suave:  #9fb0c2;
+
+  --cor-verde:   #29c184;
+  --cor-azul:    #3f9dff;
+  --cor-laranja: #ff9f43;
+  --cor-roxo:    #a06bff;
+
+  --raio: 14px;
+  --sombra: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --transicao: 0.3s ease;
+}
+
+body {
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+
+/* ============================== 1) CABEÇALHO — FLEXBOX ================= */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 18px 28px;
+  background-color: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topo__marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topo__logo {
+  display: grid;
+  place-items: center; /* atalho de align-items + justify-items */
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--cor-azul), var(--cor-roxo));
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.topo__titulo { font-size: 1.25rem; }
+.topo__sub    { font-size: 0.8rem; color: var(--cor-texto-suave); }
+
+.menu__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.menu__link {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--cor-texto-suave);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color var(--transicao), color var(--transicao);
+}
+
+.menu__link:hover {
+  background-color: var(--cor-superficie-2);
+  color: var(--cor-texto);
+}
+
+.menu__link--ativo {
+  background-color: var(--cor-azul);
+  color: #06121f;
+  font-weight: 600;
+}
+
+.topo__perfil {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topo__avatar {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+  font-size: 0.8rem;
+}
+
+.topo__nome { font-size: 0.9rem; color: var(--cor-texto-suave); }
+
+
+/* ============================== 2) ESTRUTURA GERAL ====================== */
+.painel {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.secao__titulo { font-size: 1.15rem; margin-bottom: 4px; }
+.secao__apoio  { font-size: 0.9rem; color: var(--cor-texto-suave); margin-bottom: 16px; }
+
+.cartao {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 22px;
+}
+
+.cartao__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.etiqueta {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--cor-superficie-2);
+  color: var(--cor-texto-suave);
+}
+
+
+/* ============================== 3) KPIs — PRIMEIRO GRID DA AULA ========= */
+.kpis {
+  display: grid;
+  gap: 18px;
+
+  /* ✍️ PASSO 4 — ESCREVA COM A TURMA
+     Sem esta linha os cards ficam um embaixo do outro (empilhados).
+     Queremos: quantas colunas couberem, com no mínimo 220px cada,
+     dividindo o espaço que sobrar igualmente.
+     Dica: grid-template-columns: repeat(___, minmax(___, ___)); */
+
+}
+
+.kpi {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-azul);
+  border-radius: var(--raio);
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  animation: surgir 0.6s ease-out both;
+  transition: transform var(--transicao), box-shadow var(--transicao),
+              border-color var(--transicao);
+}
+
+.kpi:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra);
+  border-color: var(--cor-azul);
+}
+
+.kpi--verde   { border-left-color: var(--cor-verde); }
+.kpi--azul    { border-left-color: var(--cor-azul); }
+.kpi--laranja { border-left-color: var(--cor-laranja); }
+.kpi--roxo    { border-left-color: var(--cor-roxo); }
+
+.kpi__rotulo {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-texto-suave);
+}
+
+.kpi__valor { font-size: 2.1rem; font-weight: bold; line-height: 1.1; }
+.kpi__variacao { font-size: 0.82rem; color: var(--cor-texto-suave); }
+
+.kpi:nth-child(1) { animation-delay: 0.05s; }
+.kpi:nth-child(2) { animation-delay: 0.15s; }
+.kpi:nth-child(3) { animation-delay: 0.25s; }
+.kpi:nth-child(4) { animation-delay: 0.35s; }
+
+
+/* ============================== 4) GRID COM ÁREAS NOMEADAS ============== */
+.conteudo {
+  display: grid;
+  gap: 24px;
+
+  /* ✍️ PASSO 5 — ESCREVA COM A TURMA
+     1) Crie duas colunas: a da esquerda com o DOBRO da largura da direita.
+        Dica: grid-template-columns: ___ ___;
+     2) Dê nome às áreas, na mesma ordem das colunas.
+        Dica: grid-template-areas: "vagas agenda"; */
+
+}
+
+.area-vagas  { grid-area: vagas; }
+.area-agenda { grid-area: agenda; }
+
+.vagas { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+
+.vaga {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  padding: 14px 12px;
+  border-radius: 10px;
+  border-left: 3px solid transparent;
+  transition: background-color var(--transicao), border-color var(--transicao),
+              padding-left var(--transicao);
+}
+
+.vaga:hover {
+  background-color: var(--cor-superficie-2);
+  border-left-color: var(--cor-verde);
+  padding-left: 18px;
+}
+
+.vaga__cargo { font-size: 0.98rem; }
+.vaga__setor { font-size: 0.8rem; color: var(--cor-texto-suave); }
+
+.vaga__progresso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+}
+
+.barra {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--cor-superficie-2);
+  overflow: hidden;
+}
+
+.barra__preenchida {
+  display: block;
+  height: 100%;
+  width: var(--valor);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--cor-azul), var(--cor-verde));
+
+  /* ✍️ PASSO 6 — ESCREVA COM A TURMA
+     1) Aplique a animação "crescer" nesta linha.
+        Dica: animation: ___ 1.2s ease-out both;
+     2) Desça até o @keyframes crescer (logo abaixo) e complete o "from". */
+}
+
+@keyframes crescer {
+  from { width: 0;   }
+  to   { /* ✍️ PASSO 6 — para onde a barra deve crescer? */ }
+}
+
+.agenda { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 14px 0 18px; }
+
+.agenda__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background-color: var(--cor-superficie-2);
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+
+.agenda__item:hover {
+  transform: translateX(6px);
+  background-color: #253345;
+}
+
+.agenda__hora {
+  font-weight: bold;
+  color: var(--cor-azul);
+  font-size: 0.9rem;
+  min-width: 52px;
+}
+
+.agenda__nome  { font-size: 0.95rem; }
+.agenda__cargo { font-size: 0.78rem; color: var(--cor-texto-suave); }
+
+.botao {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background-color: var(--cor-verde);
+  color: #06211a;
+  font-weight: bold;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: transform var(--transicao), filter var(--transicao);
+}
+
+.botao:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+
+/* ============================== 5) TIMES — GRID + HOVER ================= */
+.times {
+  display: grid;
+  gap: 18px;
+
+  /* Mesmo padrão do PASSO 4. Tente escrever sozinho antes de olhar. */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.time {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 22px;
+  overflow: hidden;
+  transition: transform var(--transicao), border-color var(--transicao),
+              box-shadow var(--transicao);
+}
+
+.time:hover {
+  transform: translateY(-8px);
+  border-color: var(--cor-roxo);
+  box-shadow: var(--sombra);
+}
+
+.time__icone {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background-color: var(--cor-superficie-2);
+  font-weight: bold;
+  color: var(--cor-roxo);
+  transition: transform var(--transicao), background-color var(--transicao);
+}
+
+.time:hover .time__icone {
+  transform: rotate(-8deg) scale(1.1);
+  background-color: var(--cor-roxo);
+  color: #10061f;
+}
+
+.time__nome { font-size: 1.02rem; }
+.time__qtd  { font-size: 0.82rem; color: var(--cor-texto-suave); }
+
+.time__detalhe {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: max-height 0.4s ease, opacity 0.4s ease, transform 0.4s ease;
+}
+
+.time:hover .time__detalhe {
+  margin-top: 10px;
+  max-height: 120px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ============================== 6) @KEYFRAMES ============================ */
+@keyframes surgir {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulsar {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+.kpi--azul .kpi__valor {
+  display: inline-block;
+  animation: pulsar 2s ease-in-out infinite;
+}
+
+
+/* ============================== 7) RESPONSIVIDADE ======================== */
+@media (max-width: 900px) {
+  .conteudo {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "vagas"
+      "agenda";
+  }
+}
+
+@media (max-width: 600px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .painel { padding: 22px 14px 44px; }
+
+  .kpi__valor { font-size: 1.7rem; }
+
+  .vaga {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vaga__progresso { min-width: 100%; }
+}
+
+/* respeita usuários que pedem menos animação no sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ============================== 8) RODAPÉ ================================ */
+.rodape {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  padding: 22px 28px;
+  border-top: 1px solid var(--cor-borda);
+  background-color: var(--cor-superficie);
+  color: var(--cor-texto-suave);
+  font-size: 0.82rem;
+}

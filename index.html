@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<!--
+=========================================================
+ CSS LAYOUTS: FLEXBOX E GRID
+ Projeto: Painel de RH "PeopleHub" (Dashboard Interativo)
+ Professor: Clayton de Almeida Souza • Web Design Vocação 2026
+=========================================================
+
+  
+  Na aula passada demos VIDA aos cards (transition, transform, @keyframes).
+  Hoje vamos dar ORDEM a eles: quem manda no lugar de cada caixa na tela?
+  -> FLEXBOX  = organiza em UMA direção (uma linha OU uma coluna).
+  -> CSS GRID = organiza em DUAS direções (linhas E colunas ao mesmo tempo).
+
+  COMO USAR ESTE ARQUIVO EM AULA:
+  Procure pelas marcações  "✍️ PASSO N"  — são os trechos que estão
+  PROPOSITALMENTE INCOMPLETOS. Vamos completar juntos, um por vez,
+  testando no navegador antes de seguir para o próximo.
+=========================================================
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem esta linha o site NÃO fica responsivo no celular. Ela avisa o
+       navegador do celular: "use a largura real do aparelho, não finja ser um PC". -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PeopleHub | Painel de RH</title>
+  <link rel="stylesheet" href="estilo-aluno.css">
+</head>
+
+<body>
+
+  <!--
+  =====================================================================
+    1) CABEÇALHO  -  <header>
+    Tag SEMÂNTICA: diz ao navegador e ao leitor de tela "isto é o topo".
+    Por dentro dele vamos usar FLEXBOX para alinhar logo | busca | perfil
+    em uma única linha.
+  =====================================================================
+  -->
+  <header class="topo">
+
+    <!-- .topo__marca: um flex container pequeno (ícone + texto lado a lado) -->
+    <div class="topo__marca">
+      <span class="topo__logo" aria-hidden="true">PH</span>
+      <div>
+        <h1 class="topo__titulo">PeopleHub</h1>
+        <p class="topo__sub">Painel de Recursos Humanos</p>
+      </div>
+    </div>
+
+    <!-- <nav> = bloco de navegação. Usar <ul>/<li> é o jeito semântico
+         de escrever um menu (uma LISTA de links). -->
+    <nav class="menu" aria-label="Navegação principal">
+      <ul class="menu__lista">
+        <li><a class="menu__link menu__link--ativo" href="#indicadores">Indicadores</a></li>
+        <li><a class="menu__link" href="#vagas">Vagas</a></li>
+        <li><a class="menu__link" href="#equipe">Equipe</a></li>
+        <li><a class="menu__link" href="#agenda">Agenda</a></li>
+      </ul>
+    </nav>
+
+    <div class="topo__perfil">
+      <span class="topo__avatar" aria-hidden="true">apagar esta frase e adicionar as iniciais do seu nome</span>
+      <span class="topo__nome">Escreva seu nome aqui!</span>
+    </div>
+  </header>
+
+  <!--
+  =====================================================================
+    2) CONTEÚDO PRINCIPAL  -  <main>
+    Só pode existir UM <main> por página: é o conteúdo único daquela tela.
+  =====================================================================
+  -->
+  <main class="painel">
+
+    <!-- ---------------------------------------------------------------
+      2.1) FAIXA DE INDICADORES (KPIs)
+      <section> = um bloco temático com título próprio.
+      Aqui o CSS usa GRID com repeat(auto-fit, minmax(...)):
+      os cards se reorganizam sozinhos, SEM media query.
+    ---------------------------------------------------------------- -->
+    <section id="indicadores" class="secao" aria-labelledby="tit-indicadores">
+      <h2 id="tit-indicadores" class="secao__titulo">Indicadores do mês</h2>
+
+      <div class="kpis">
+
+        <!-- <article> = conteúdo que faz sentido sozinho (um card completo) -->
+        <article class="kpi kpi--verde">
+          <p class="kpi__rotulo">Colaboradores ativos</p>
+          <p class="kpi__valor">248</p>
+          <p class="kpi__variacao">+12 este mês</p>
+        </article>
+
+        <article class="kpi kpi--azul">
+          <p class="kpi__rotulo">Vagas abertas</p>
+          <p class="kpi__valor">17</p>
+          <p class="kpi__variacao">6 em entrevista</p>
+        </article>
+
+        <article class="kpi kpi--laranja">
+          <p class="kpi__rotulo">Turnover</p>
+          <p class="kpi__valor">4,2%</p>
+          <p class="kpi__variacao">-0,8 p.p.</p>
+        </article>
+
+        <article class="kpi kpi--roxo">
+          <p class="kpi__rotulo">Tempo médio de contratação</p>
+          <p class="kpi__valor">23 dias</p>
+          <p class="kpi__variacao">meta: 20 dias</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------
+      2.2) ÁREA DE DUAS COLUNAS (Vagas + Agenda)
+      Aqui usamos GRID com grid-template-areas: literalmente desenhamos
+      o layout com nomes, como se fosse um mapa da tela.
+    ---------------------------------------------------------------- -->
+    <div class="conteudo">
+
+      <section id="vagas" class="secao cartao area-vagas" aria-labelledby="tit-vagas">
+        <header class="cartao__topo">
+          <h2 id="tit-vagas" class="secao__titulo">Processos seletivos</h2>
+          <span class="etiqueta">atualizado hoje</span>
+        </header>
+
+        <!-- Cada vaga é uma linha FLEX: cargo à esquerda, dados à direita.
+             A barra de progresso é animada com @keyframes (gancho da aula 8). -->
+        <ul class="vagas">
+          <li class="vaga">
+            <div class="vaga__info">
+              <h3 class="vaga__cargo">Analista Financeiro Pleno</h3>
+              <p class="vaga__setor">Financeiro • Híbrido • São Paulo</p>
+            </div>
+            <div class="vaga__progresso">
+              <!-- style inline SÓ para a largura do dado (é conteúdo, não estilo) -->
+              <span class="barra"><span class="barra__preenchida" style="--valor: 80%"></span></span>
+              <span class="vaga__percentual">80%</span>
+            </div>
+          </li>
+
+          <li class="vaga">
+            <div class="vaga__info">
+              <h3 class="vaga__cargo">Advogado Trabalhista</h3>
+              <p class="vaga__setor">Jurídico • Presencial • Campinas</p>
+            </div>
+            <div class="vaga__progresso">
+              <span class="barra"><span class="barra__preenchida" style="--valor: 55%"></span></span>
+              <span class="vaga__percentual">55%</span>
+            </div>
+          </li>
+
+          <li class="vaga">
+            <div class="vaga__info">
+              <h3 class="vaga__cargo">Desenvolvedor Front-end</h3>
+              <p class="vaga__setor">TI • Remoto • Brasil</p>
+            </div>
+            <div class="vaga__progresso">
+              <span class="barra"><span class="barra__preenchida" style="--valor: 35%"></span></span>
+              <span class="vaga__percentual">35%</span>
+            </div>
+          </li>
+
+          <li class="vaga">
+            <div class="vaga__info">
+              <h3 class="vaga__cargo">Analista de Marketing Jr</h3>
+              <p class="vaga__setor">Marketing • Remoto • Brasil</p>
+            </div>
+            <div class="vaga__progresso">
+              <span class="barra"><span class="barra__preenchida" style="--valor: 20%"></span></span>
+              <span class="vaga__percentual">20%</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <aside id="agenda" class="secao cartao area-agenda" aria-labelledby="tit-agenda">
+        <!-- <aside> = conteúdo de apoio, relacionado mas secundário. -->
+        <h2 id="tit-agenda" class="secao__titulo">Agenda de entrevistas</h2>
+
+        <ol class="agenda">
+          <li class="agenda__item">
+            <time class="agenda__hora" datetime="09:00">09:00</time>
+            <div>
+              <h3 class="agenda__nome">Mariana Alves</h3>
+              <p class="agenda__cargo">Analista Financeiro</p>
+            </div>
+          </li>
+          <li class="agenda__item">
+            <time class="agenda__hora" datetime="11:30">11:30</time>
+            <div>
+              <h3 class="agenda__nome">Rafael Lima</h3>
+              <p class="agenda__cargo">Advogado Trabalhista</p>
+            </div>
+          </li>
+          <li class="agenda__item">
+            <time class="agenda__hora" datetime="14:00">14:00</time>
+            <div>
+              <h3 class="agenda__nome">Júlia Prado</h3>
+              <p class="agenda__cargo">Dev Front-end</p>
+            </div>
+          </li>
+        </ol>
+
+        <a class="botao" href="#agenda">Ver agenda completa</a>
+      </aside>
+    </div>
+
+    <!-- ---------------------------------------------------------------
+      2.3) EQUIPE — galeria de cards com efeito hover
+      Gancho direto com a aula 8: o conteúdo aparece deslizando no :hover.
+    ---------------------------------------------------------------- -->
+    <section id="equipe" class="secao" aria-labelledby="tit-equipe">
+      <h2 id="tit-equipe" class="secao__titulo">Times da empresa</h2>
+      <p class="secao__apoio">Passe o mouse sobre um time para ver os detalhes.</p>
+
+      <div class="times">
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">RH</span>
+          <h3 class="time__nome">Recursos Humanos</h3>
+          <p class="time__qtd">18 pessoas</p>
+          <p class="time__detalhe">Recrutamento, cargos e salários, clima organizacional e treinamentos.</p>
+        </article>
+
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">$</span>
+          <h3 class="time__nome">Financeiro</h3>
+          <p class="time__qtd">24 pessoas</p>
+          <p class="time__detalhe">Contas a pagar e receber, orçamento, fechamento e auditoria.</p>
+        </article>
+
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">§</span>
+          <h3 class="time__nome">Jurídico</h3>
+          <p class="time__qtd">9 pessoas</p>
+          <p class="time__detalhe">Contratos, compliance, trabalhista e apoio às demais áreas.</p>
+        </article>
+
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">&lt;/&gt;</span>
+          <h3 class="time__nome">Tecnologia</h3>
+          <p class="time__qtd">42 pessoas</p>
+          <p class="time__detalhe">Produto, infraestrutura, dados e sustentação dos sistemas.</p>
+        </article>
+
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">Mkt</span>
+          <h3 class="time__nome">Marketing</h3>
+          <p class="time__qtd">15 pessoas</p>
+          <p class="time__detalhe">Marca, campanhas, conteúdo, eventos e employer branding.</p>
+        </article>
+
+        <article class="time">
+          <span class="time__icone" aria-hidden="true">+</span>
+          <h3 class="time__nome">Saúde Ocupacional</h3>
+          <p class="time__qtd">7 pessoas</p>
+          <p class="time__detalhe">Exames periódicos, ergonomia, segurança do trabalho e bem-estar.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- <footer> = rodapé do documento -->
+  <footer class="rodape">
+    <p>PeopleHub • Projeto didático da Aula 9 — Flexbox &amp; Grid</p>
+    <p>Web Design Vocação 2026</p>
+  </footer>
+
+</body>
+</html>
